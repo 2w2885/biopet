@@ -25,6 +25,46 @@ if "first_reward" not in st.session_state:
 
 if "notice" not in st.session_state:
     st.session_state.notice = ""
+# 生物選擇題題庫
+questions = [
+    {
+        "question": "下列何者主要負責儲存遺傳資訊？",
+        "options": [
+            "A. 蛋白質",
+            "B. DNA",
+            "C. 脂質",
+            "D. 葡萄糖"
+        ],
+        "answer": "B. DNA"
+    },
+    {
+        "question": "下列何者能辨識特定抗原？",
+        "options": [
+            "A. 抗體",
+            "B. 紅血球",
+            "C. 血小板",
+            "D. 葡萄糖"
+        ],
+        "answer": "A. 抗體"
+    },
+    {
+        "question": "基因是什麼？",
+        "options": [
+            "A. 一種細胞",
+            "B. 一種蛋白質",
+            "C. DNA上具有特定遺傳功能的片段",
+            "D. 一種脂質"
+        ],
+        "answer": "C. DNA上具有特定遺傳功能的片段"
+    }
+]
+# 記錄目前做到第幾題
+if "question_index" not in st.session_state:
+    st.session_state.question_index = 0
+
+# 記錄測驗分數
+if "quiz_score" not in st.session_state:
+    st.session_state.quiz_score = 0
 
 
 st.title("🌷 BioPet")
