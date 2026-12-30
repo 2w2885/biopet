@@ -1,0 +1,126 @@
+import streamlit as st
+import streamlit.components.v1 as components
+
+st.set_page_config(
+    page_title="BioPet",
+    page_icon="🐥",
+    layout="centered"
+)
+
+st.title("🌷 BioPet")
+
+components.html("""
+<style>
+body {
+    margin: 0;
+    background: #fff9f5;
+}
+
+/* 寵物房間 */
+.room {
+    position: relative;
+    height: 390px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #fce9e7 0%,
+        #fff1e7 70%,
+        #e9c9aa 70%,
+        #e9c9aa 100%
+    );
+}
+
+/* 窗戶 */
+.window {
+    position: absolute;
+    top: 35px;
+    left: 45px;
+    background: #d9eff8;
+    border: 9px solid #fffdf8;
+    border-radius: 60px 60px 18px 18px;
+    width: 110px;
+    height: 115px;
+    text-align: center;
+    font-size: 40px;
+    padding-top: 20px;
+}
+
+/* 地毯 */
+.rug {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 65px;
+    border-radius: 50%;
+    background: #f5bfc9;
+}
+
+/* 小雞 */
+.chick {
+    position: absolute;
+    left: 50%;
+    bottom: 70px;
+    width: 165px;
+    animation: movePet 2s ease-in-out infinite;
+}
+
+@keyframes movePet {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+.eyes {
+    transform-origin: center;
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+    0%, 92%, 96%, 100% { transform: scaleY(1); }
+    94% { transform: scaleY(0.12); }
+}
+</style>
+
+<div class="room">
+    <div class="window">☁️</div>
+    <div style="position:absolute;right:35px;bottom:105px;font-size:60px;">
+        🪴
+    </div>
+
+    <div class="rug"></div>
+
+    <svg class="chick" viewBox="0 0 180 190">
+        <ellipse cx="60" cy="169" rx="13" ry="8" fill="#E9A05C"/>
+        <ellipse cx="120" cy="169" rx="13" ry="8" fill="#E9A05C"/>
+
+        <ellipse cx="90" cy="95" rx="72" ry="74"
+                 fill="#FFE49A" stroke="#E8C478" stroke-width="3"/>
+
+        <ellipse cx="28" cy="111" rx="17" ry="28" fill="#F8D17C"/>
+        <ellipse cx="152" cy="111" rx="17" ry="28" fill="#F8D17C"/>
+
+        <g class="eyes">
+            <ellipse cx="63" cy="88" rx="6" ry="9" fill="#654D43"/>
+            <ellipse cx="117" cy="88" rx="6" ry="9" fill="#654D43"/>
+        </g>
+
+        <ellipse cx="43" cy="105" rx="15" ry="9" fill="#F8B8AF"/>
+        <ellipse cx="137" cy="105" rx="15" ry="9" fill="#F8B8AF"/>
+
+        <path d="M78 108 Q90 125 102 108 Q90 102 78 108"
+              fill="#EFA463"/>
+    </svg>
+</div>
+""", height=410, scrolling=False)
+
+st.markdown("### 🐣 小啾 ・ Lv.1")
+st.write("🪙 金幣：0 ｜ ⭐ 經驗值：0 / 100")
+
+st.progress(0.8, text="💗 心情")
+st.progress(0.8, text="🍓 飽食度")
