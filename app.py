@@ -9,6 +9,16 @@ if "mood" not in st.session_state:
 
 if "hunger" not in st.session_state:
     st.session_state.hunger = 80
+    # 學習模式
+if "learning" not in st.session_state:
+    st.session_state.learning = False
+
+# 防止同一題重複領取獎勵
+if "first_reward" not in st.session_state:
+    st.session_state.first_reward = False
+
+if "notice" not in st.session_state:
+    st.session_state.notice = ""
 
 st.set_page_config(
     page_title="BioPet",
@@ -140,8 +150,9 @@ st.write("### 🌷 和小啾一起玩")
 col1, col2, col3 = st.columns(3)
 
 with col1:
+    with col1:
     if st.button("📚 學習"):
-        st.info("即將開放生物選擇題！")
+        st.session_state.learning = True
 
 with col2:
     if st.button("🍓 餵食"):
@@ -160,3 +171,30 @@ with col3:
             100, st.session_state.mood + 10
         )
         st.rerun()
+        # 生物選擇題
+if st.session_state.learning:
+    st.subheader("📖 生物小教室")
+
+    st.write("下列何者主要負責儲存遺傳資訊？")
+
+    answer = st.radio(
+        "請選擇答案：",
+        ["A. 蛋白質", "B. DNA", "C. 脂質", "D. 葡萄糖"]
+    )
+
+    if st.button("確認答案"):
+        if answer == "B. DNA":
+            if not st.session_state.first_reward:
+                st.session_state.gold += 10
+                st.session_state.first_reward = True
+                st.session_state.notice = "🎉 答對了！獲得 10 金幣！"
+            else:
+                st.session_state.notice = "答對了！這題的獎勵已經領取過囉！"
+        else:
+            st.session_state.notice = "答錯了！正確答案是 B. DNA"
+
+        st.session_state.learning = False
+        st.rerun()
+
+if st.session_state.notice:
+    st.info(st.session_state.notice)
