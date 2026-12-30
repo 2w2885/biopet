@@ -1,5 +1,14 @@
 import streamlit as st
 import streamlit.components.v1 as components
+# 記錄寵物的狀態
+if "gold" not in st.session_state:
+    st.session_state.gold = 20
+
+if "mood" not in st.session_state:
+    st.session_state.mood = 80
+
+if "hunger" not in st.session_state:
+    st.session_state.hunger = 80
 
 st.set_page_config(
     page_title="BioPet",
@@ -120,7 +129,34 @@ body {
 """, height=410, scrolling=False)
 
 st.markdown("### 🐣 小啾 ・ Lv.1")
-st.write("🪙 金幣：0 ｜ ⭐ 經驗值：0 / 100")
 
-st.progress(0.8, text="💗 心情")
-st.progress(0.8, text="🍓 飽食度")
+st.write("🪙 金幣：", st.session_state.gold)
+
+st.progress(st.session_state.mood / 100, text="💗 心情")
+st.progress(st.session_state.hunger / 100, text="🍓 飽食度")
+
+st.write("### 🌷 和小啾一起玩")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    if st.button("📚 學習"):
+        st.info("即將開放生物選擇題！")
+
+with col2:
+    if st.button("🍓 餵食"):
+        if st.session_state.gold >= 5:
+            st.session_state.gold -= 5
+            st.session_state.hunger = min(
+                100, st.session_state.hunger + 15
+            )
+            st.rerun()
+        else:
+            st.warning("金幣不足！")
+
+with col3:
+    if st.button("🧸 玩耍"):
+        st.session_state.mood = min(
+            100, st.session_state.mood + 10
+        )
+        st.rerun()
