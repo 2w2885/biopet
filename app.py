@@ -1,5 +1,11 @@
 import streamlit as st
 import streamlit.components.v1 as components
+
+st.set_page_config(
+    page_title="BioPet",
+    page_icon="🐥",
+    layout="centered"
+)
 # 記錄寵物的狀態
 if "gold" not in st.session_state:
     st.session_state.gold = 20
@@ -20,11 +26,6 @@ if "first_reward" not in st.session_state:
 if "notice" not in st.session_state:
     st.session_state.notice = ""
 
-st.set_page_config(
-    page_title="BioPet",
-    page_icon="🐥",
-    layout="centered"
-)
 
 st.title("🌷 BioPet")
 
@@ -150,7 +151,6 @@ st.write("### 🌷 和小啾一起玩")
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    with col1:
     if st.button("📚 學習"):
         st.session_state.learning = True
 
@@ -171,7 +171,7 @@ with col3:
             100, st.session_state.mood + 10
         )
         st.rerun()
-        # 生物選擇題
+# 生物選擇題
 if st.session_state.learning:
     st.subheader("📖 生物小教室")
 
